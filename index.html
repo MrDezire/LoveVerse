@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveVerse - Virtual Dating Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation History -->
+    <div class="navigation-header">
+        <button type="button" class="back-btn hidden" id="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back
+        </button>
+        <div class="logo-container" id="logo-container">
+            <h1 class="app-logo">LoveVerse</h1>
+        </div>
+        <div class="developer-credit">
+            <span>By Husenbasha Sompur</span>
+        </div>
+    </div>
+
+    <!-- Logo Click Animation Overlay -->
+    <div id="logo-animation-overlay" class="logo-animation-overlay hidden">
+        <div class="logo-animation-content">
+            <h1 class="animated-logo-text">LoveVerse</h1>
+            <div class="floating-particles">
+                <div class="particle heart">♥</div>
+                <div class="particle heart">♥</div>
+                <div class="particle heart">♥</div>
+                <div class="particle sparkle">✨</div>
+                <div class="particle sparkle">✨</div>
+                <div class="particle sparkle">✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <section id="landing" class="section active">
+        <div class="landing-container">
+            <div class="landing-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Welcome to <span class="gradient-text">LoveVerse</span>
+                    </h1>
+                    <p class="hero-subtitle">Experience dating in a whole new dimension. Connect, interact, and fall in love in our immersive virtual world.</p>
+                    <div class="hero-buttons">
+                        <button type="button" class="btn btn-primary" id="start-journey-btn">
+                            <i class="fas fa-heart"></i>
+                            Start Your Journey
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="demo-btn">
+                            <i class="fas fa-play"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-hearts">
+                        <div class="heart" style="left: 10%; animation-delay: 0s;">♥</div>
+                        <div class="heart" style="left: 30%; animation-delay: 2s;">♥</div>
+                        <div class="heart" style="left: 60%; animation-delay: 4s;">♥</div>
+                        <div class="heart" style="left: 85%; animation-delay: 1s;">♥</div>
+                    </div>
+                    <div class="love-illustration">
+                        <div class="couple-silhouette">
+                            <div class="person person-1"></div>
+                            <div class="person person-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication -->
+    <section id="auth" class="section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2 id="auth-title">Join LoveVerse</h2>
+                    <p id="auth-subtitle">Create your account to enter the virtual dating world</p>
+                </div>
+                
+                <form id="auth-form" class="auth-form">
+                    <div class="form-group" id="name-group">
+                        <input type="text" id="name" name="name" placeholder="Full Name" required autocomplete="name">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email Address" required autocomplete="email">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" name="password" placeholder="Password" required autocomplete="new-password">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span class="btn-text">Create Account</span>
+                        <i class="fas fa-arrow-right btn-icon"></i>
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-buttons">
+                    <button type="button" class="btn btn-social" id="google-login">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button type="button" class="btn btn-social" id="facebook-login">
+                        <i class="fab fa-facebook-f"></i>
+                        Facebook
+                    </button>
+                </div>
+
+                <div class="auth-toggle">
+                    <p>Already have an account? <a href="#" id="auth-toggle-link">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Creation -->
+    <section id="profile-setup" class="section">
+        <div class="profile-container">
+            <div class="profile-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text">Step <span id="current-step">1</span> of 5</span>
+                <div class="completion-percentage" id="completion-percentage">20% Complete</div>
+            </div>
+
+            <div class="profile-card">
+                <!-- Step 1: Basic Info -->
+                <div id="step-1" class="profile-step active">
+                    <h2>Tell us about yourself</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profile-name" name="name" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="age" name="age" min="18" max="100" placeholder="25">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="location" name="location" placeholder="City, Country">
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea id="bio" name="bio" placeholder="Tell us something interesting about yourself..." rows="3"></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 2: Gender & Preferences -->
+                <div id="step-2" class="profile-step">
+                    <h2>Gender & Preferences</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Your Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Non-binary">Non-binary</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Looking For</label>
+                            <select id="looking-for" name="looking-for">
+                                <option value="">Select Preference</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Non-binary">Non-binary</option>
+                                <option value="Everyone">Everyone</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Relationship Goal</label>
+                        <select id="relationship-goal" name="relationship-goal">
+                            <option value="">What are you looking for?</option>
+                            <option value="Casual dating">Casual dating</option>
+                            <option value="Serious relationship">Serious relationship</option>
+                            <option value="Friendship">Friendship</option>
+                            <option value="Marriage">Marriage</option>
+                            <option value="Networking">Networking</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: Lifestyle & Details -->
+                <div id="step-3" class="profile-step">
+                    <h2>Lifestyle & Details</h2>
+                    <div class="form-group">
+                        <label>Height: <span id="height-value">5'8"</span></label>
+                        <input type="range" id="height-slider" min="48" max="84" value="68" class="height-slider">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Education Level</label>
+                            <select id="education" name="education">
+                                <option value="">Select Education</option>
+                                <option value="High School">High School</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                <option value="Master's Degree">Master's Degree</option>
+                                <option value="PhD">PhD</option>
+                                <option value="Professional Certification">Professional Certification</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Occupation</label>
+                            <input type="text" id="occupation" name="occupation" placeholder="Your profession">
+                        </div>
+                    </div>
+                    <div class="lifestyle-preferences">
+                        <h4>Lifestyle Preferences</h4>
+                        <div class="preference-grid">
+                            <div class="preference-item">
+                                <label>Smoking</label>
+                                <select name="smoking">
+                                    <option value="Never">Never</option>
+                                    <option value="Occasionally">Occasionally</option>
+                                    <option value="Regularly">Regularly</option>
+                                </select>
+                            </div>
+                            <div class="preference-item">
+                                <label>Drinking</label>
+                                <select name="drinking">
+                                    <option value="Never">Never</option>
+                                    <option value="Socially">Socially</option>
+                                    <option value="Regularly">Regularly</option>
+                                </select>
+                            </div>
+                            <div class="preference-item">
+                                <label>Exercise</label>
+                                <select name="exercise">
+                                    <option value="Never">Never</option>
+                                    <option value="Sometimes">Sometimes</option>
+                                    <option value="Regularly">Regularly</option>
+                                    <option value="Daily">Daily</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Interests -->
+                <div id="step-4" class="profile-step">
+                    <h2>What are your interests?</h2>
+                    <p class="step-subtitle">Select at least 3 interests to help us find your perfect matches</p>
+                    <div class="interests-grid" id="interests-grid">
+                        <!-- Interests will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Step 5: Avatar & Completion -->
+                <div id="step-5" class="profile-step">
+                    <h2>Create your avatar</h2>
+                    <div class="avatar-creator">
+                        <div class="avatar-preview">
+                            <div class="avatar-display" id="avatar-display">
+                                <div class="avatar-character" id="avatar-character">A</div>
+                            </div>
+                        </div>
+                        <div class="avatar-controls">
+                            <div class="color-picker">
+                                <label>Avatar Color</label>
+                                <div class="color-options">
+                                    <div class="color-option" data-color="#ff6b9d" style="background: #ff6b9d;"></div>
+                                    <div class="color-option" data-color="#4ecdc4" style="background: #4ecdc4;"></div>
+                                    <div class="color-option" data-color="#ffe66d" style="background: #ffe66d;"></div>
+                                    <div class="color-option" data-color="#a8e6cf" style="background: #a8e6cf;"></div>
+                                    <div class="color-option selected" data-color="#e91e63" style="background: #e91e63;"></div>
+                                    <div class="color-option" data-color="#ffa8c5" style="background: #ffa8c5;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-navigation">
+                    <button type="button" class="btn btn-secondary" id="prev-btn" style="display: none;">
+                        <i class="fas fa-arrow-left"></i>
+                        Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" id="next-btn">
+                        Next
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discovery/Matching -->
+    <section id="discovery" class="section">
+        <div class="discovery-container">
+            <div class="discovery-header">
+                <h2>Discover New People</h2>
+                <div class="filter-controls">
+                    <select id="gender-filter" class="filter-select">
+                        <option value="all">All Genders</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Non-binary">Non-binary</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="profiles-grid" id="profiles-grid">
+                <!-- Profile cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Interface -->
+    <section id="chat" class="section">
+        <div class="chat-container">
+            <div class="chat-sidebar">
+                <div class="chat-header">
+                    <h3>Messages</h3>
+                </div>
+                <div class="chat-list" id="chat-list">
+                    <!-- Chat conversations will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="chat-main">
+                <div class="chat-conversation" id="chat-conversation">
+                    <div class="chat-placeholder">
+                        <i class="fas fa-comments"></i>
+                        <h3>Select a conversation</h3>
+                        <p>Choose someone from your matches to start chatting</p>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area" id="chat-input-area" style="display: none;">
+                    <div class="chat-actions">
+                        <button type="button" class="chat-action-btn" title="Voice Call">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button type="button" class="chat-action-btn" title="Video Call">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button type="button" class="chat-action-btn" title="Send Gift">
+                            <i class="fas fa-gift"></i>
+                        </button>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="message-input" placeholder="Type your message...">
+                        <button type="button" class="btn btn-primary btn-circle" id="send-message-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Management -->
+    <section id="profile" class="section">
+        <div class="profile-management-container">
+            <div class="profile-management-header">
+                <h2>Your Profile</h2>
+            </div>
+            
+            <div class="profile-management-content">
+                <div class="profile-preview-card">
+                    <div class="profile-preview-avatar" id="profile-preview-avatar"></div>
+                    <div class="profile-preview-info">
+                        <h3 id="profile-preview-name">Your Name</h3>
+                        <p id="profile-preview-age">Age</p>
+                        <p id="profile-preview-bio">Your bio...</p>
+                        <div class="profile-preview-interests" id="profile-preview-interests">
+                            <!-- Interests will be populated -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-settings">
+                    <h4>Settings</h4>
+                    <div class="settings-group">
+                        <div class="setting-item">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <i class="fas fa-eye"></i>
+                            <span>Show Online Status</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Sound Effects</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-outline" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Menu -->
+    <div class="navigation-menu" id="navigation-menu" style="display: none;">
+        <button type="button" class="nav-btn" id="nav-discovery" title="Discovery">
+            <i class="fas fa-search"></i>
+            <span>Discover</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-chat" title="Messages">
+            <i class="fas fa-comments"></i>
+            <span>Messages</span>
+            <span class="notification-badge">3</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-profile" title="Profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading your experience...</p>
+        </div>
+    </div>
+
+    <!-- Match Modal -->
+    <div id="match-modal" class="modal hidden">
+        <div class="modal-content match-modal-content">
+            <div class="match-celebration">
+                <h2>It's a Match! 🎉</h2>
+                <div class="matched-users">
+                    <div class="matched-user">
+                        <div class="matched-avatar" id="match-avatar-1"></div>
+                        <span id="match-name-1">You</span>
+                    </div>
+                    <div class="match-heart">💖</div>
+                    <div class="matched-user">
+                        <div class="matched-avatar" id="match-avatar-2"></div>
+                        <span id="match-name-2">Someone</span>
+                    </div>
+                </div>
+                <div class="match-actions">
+                    <button type="button" class="btn btn-primary" id="start-chatting-btn">
+                        <i class="fas fa-comments"></i>
+                        Start Chatting
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="keep-exploring-btn">
+                        Keep Exploring
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <div class="footer-animation">
+                <div class="floating-dot"></div>
+                <div class="floating-dot"></div>
+                <div class="floating-dot"></div>
+            </div>
+            <p>© 2025 All Rights Reserved to Husenbasha Sompur</p>
+            <div class="footer-links">
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
